@@ -1,0 +1,229 @@
+/* ===== Overall Layout ===== */
+.game-container {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #5e60ce, #64dfdf);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+  
+  .title {
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin: 0.5rem 0;
+    text-align: center;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* ===== Scoreboard ===== */
+  .scoreboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+    color: white;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin-bottom: 1rem;
+  }
+  
+  /* ===== Game Area ===== */
+  .game-area {
+    position: relative;
+    width: 95%;
+    max-width: 900px;
+    height: 60vh;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
+  }
+  
+  /* ===== Bubbles ===== */
+  .bubble {
+    position: absolute;
+    min-width: 60px;
+    max-width: 120px;
+    padding: clamp(8px, 1vw, 15px);
+    border-radius: 50%;
+    text-align: center;
+    font-weight: bold;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+    transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+    animation: float 4s ease-in-out infinite;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+  }
+  
+  .bubble-default {
+    background: rgba(255, 255, 255, 0.85);
+    color: #333;
+  }
+  
+  .bubble-correct {
+    background: #57cc99;
+    color: white;
+  }
+  
+  .bubble-wrong {
+    background: #ef476f;
+    color: white;
+  }
+  
+  /* ===== Floating Animation ===== */
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  
+  /* ===== Start Button ===== */
+  .start-btn {
+    margin-top: 1.5rem;
+    background: #fff;
+    color: #333;
+    padding: 0.7rem 2.5rem;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  .start-btn:hover {
+    background: #64dfdf;
+    color: white;
+    transform: scale(1.05);
+  }
+  
+  /* ===== Responsive Design ===== */
+  
+  /* Tablet screens */
+  @media (max-width: 768px) {
+    .game-area {
+      height: 55vh;
+    }
+    .bubble {
+      font-size: 0.9rem;
+      padding: 10px 15px;
+    }
+  }
+  
+  /* Mobile screens */
+  @media (max-width: 480px) {
+    .game-container {
+      padding: 0.5rem;
+    }
+    .game-area {
+      width: 100%;
+      height: 55vh;
+    }
+    .bubble {
+      font-size: 0.75rem;
+      min-width: 45px;
+      max-width: 90px;
+      padding: 8px 10px;
+    }
+    .scoreboard {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .title {
+      font-size: 1.5rem;
+    }
+    .start-btn {
+      width: 80%;
+      padding: 0.8rem;
+    }
+  }
+  
+  /* Ultra small devices (≤360px) */
+  @media (max-width: 360px) {
+    .bubble {
+      font-size: 0.65rem;
+      min-width: 40px;
+      max-width: 80px;
+      padding: 6px 8px;
+    }
+    .title {
+      font-size: 1.3rem;
+    }
+  }
+  
+
+  /* Popup Modal */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(25, 25, 25, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  .popup {
+    background: #fff;
+    color: #222;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 320px;
+    width: 90%;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .popup h2 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+  
+  .popup-btn {
+    margin-top: 15px;
+    background: #4caf50;
+    border: none;
+    color: white;
+    padding: 8px 18px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .popup-btn:hover {
+    background: #388e3c;
+  }
+  
+  @keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  
